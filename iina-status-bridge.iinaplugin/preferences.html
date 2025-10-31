@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IINA Status Bridge Preferences</title>
+</head>
+<body>
+    <div class="pref-section">
+        <label for="pollingInterval">Polling Interval (ms):</label>
+        <div style="margin-top: 2px">
+            <input 
+                type="number" 
+                id="pollingInterval"
+                data-type="int" 
+                data-pref-key="pollingInterval" 
+                min="500" 
+                max="10000" 
+                step="100"
+                style="width: 100px; margin-top: 2px" 
+            />
+        </div>
+        <p class="small secondary pref-help">
+            How often to update the status file (500-10000ms). Default: 1000ms (1 second).
+        </p>
+    </div>
+
+    <div class="pref-section">
+        <label>
+            <input 
+                type="checkbox" 
+                data-type="bool" 
+                data-pref-key="showFinderOnStart" 
+            />
+            Show data folder on startup
+        </label>
+        <p class="small secondary pref-help">
+            Automatically open the @data folder in Finder when the plugin starts, so you can see where external applications should read the status file.
+        </p>
+    </div>
+
+    <div class="pref-section">
+        <label for="outputPath">Output Path:</label>
+        <div style="margin-top: 2px">
+            <select 
+                id="outputPath"
+                data-pref-key="outputPath" 
+                style="width: 200px; margin-top: 2px"
+            >
+                <option value="@data/status.json">@data/status.json (Persistent)</option>
+                <option value="@tmp/status.json">@tmp/status.json (Temporary)</option>
+            </select>
+        </div>
+        <p class="small secondary pref-help">
+            Where to save the status file. @data is persistent and better for external applications. @tmp is temporary and cleared when IINA quits.
+        </p>
+    </div>
+
+    <div class="pref-section">
+        <label>
+            <input 
+                type="checkbox" 
+                data-type="bool" 
+                data-pref-key="includeIdleState" 
+            />
+            Include idle state
+        </label>
+        <p class="small secondary pref-help">
+            Report "idle" state when no media is loaded. When disabled, continues reporting last known state.
+        </p>
+    </div>
+
+    <div class="pref-section">
+        <hr style="margin: 16px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+        <h3 style="margin: 0 0 8px 0; font-size: 13px; font-weight: 600;">About</h3>
+        <p class="small secondary">
+            IINA Status Bridge v2.0.0 exports playback status to JSON files for Discord Rich Presence and other external applications.
+        </p>
+        <p class="small secondary">
+            Status file location: Check IINA console logs or enable "Show data folder on startup" to see the exact path.
+        </p>
+    </div>
+</body>
+</html>

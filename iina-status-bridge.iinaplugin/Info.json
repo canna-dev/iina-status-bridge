@@ -1,0 +1,22 @@
+﻿{
+  "name": "IINA Status Bridge",
+  "identifier": "com.canna.iina-status-bridge",
+  "version": "2.0.0",
+  "author": {
+    "name": "canna-dev",
+    "url": "https://github.com/canna-dev/iina-status-bridge"
+  },
+  "description": "Export IINA playback status to JSON files for Discord Rich Presence",
+  "entry": "main.js",
+  "preferencesPage": "preferences.html",
+  "permissions": [
+    "file-system",
+    "show-osd"
+  ],
+  "preferenceDefaults": {
+    "pollingInterval": 1000,
+    "showFinderOnStart": true,
+    "outputPath": "@data/status.json",
+    "includeIdleState": true
+  }
+}
